@@ -1,16 +1,35 @@
-# React + Vite
+# FinTrack frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Run locally
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The local API defaults to `http://localhost:8081`. To use another backend,
+create a `.env.local` file in this directory:
 
-## React Compiler
+```dotenv
+VITE_API_BASE_URL=https://your-backend.example.com
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The backend base URL should not include `/api/v1`; the frontend adds that path.
 
-## Expanding the Oxlint configuration
+## Deploy to Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Import the repository into Vercel.
+2. Set **Root Directory** to `frontend`.
+3. Use the Vite framework preset, with build command `npm run build` and output
+   directory `dist`.
+4. In Vercel under **Settings → Environment Variables**, set
+   `VITE_API_BASE_URL` to `https://fintrack-backend-ft4q.onrender.com` for the
+   Production environment. `.env.example` contains this URL for reference.
+5. Deploy. Redeploy after changing environment variables.
+
+`vercel.json` sends client-side routes to the Vite entry page, so routes such
+as `/transactions` and `/categories` work when opened or refreshed directly.
+
+The backend must be running and allow requests from your Vercel deployment
+origin. The current backend CORS configuration allows Vercel-hosted domains;
+if you use a custom domain, add that origin to the backend CORS allowlist too.
