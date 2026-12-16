@@ -57,7 +57,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOriginPatterns(
                 List.of(
-                    
+                        "http://localhost:5173",
                         "https://personal-finance-manager-six-tau.vercel.app",
                         "https://personal-finance-manager-six-tau.vercel.app/"
                 )
