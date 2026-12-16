@@ -56,10 +56,15 @@ function Sidebar() {
             </nav>
 
             <div className="sidebar-bottom">
-                <button className="sidebar-link settings-link">
+                <NavLink
+                    to="/settings"
+                    className={({ isActive }) =>
+                        `sidebar-link settings-link ${isActive ? "active" : ""}`
+                    }
+                >
                     <Settings size={19} />
                     <span>Settings</span>
-                </button>
+                </NavLink>
 
                 <button className="sidebar-link logout-link" onClick={handleLogout}>
                     <LogOut size={19} />
