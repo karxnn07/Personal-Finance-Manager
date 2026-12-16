@@ -1,8 +1,6 @@
 import axios from "axios";
 
-const apiBaseUrl = (
-    import.meta.env.VITE_API_BASE_URL || "http://localhost:8081"
-).replace(/\/+$/, "");
+const apiBaseUrl = "https://fintrack-backend-ft4q.onrender.com"
 
 const api = axios.create({
     baseURL: `${apiBaseUrl}/api/v1`,
